@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Epic Focus</title>
+    <link>https://epicfocus.app/releases/appcast.xml</link>
+    <description>Epic Focus release channel</description>
+    <language>en</language>
+    <item>
+      <title>Epic Focus 0.64.0 (Windows)</title>
+      <sparkle:channel>release</sparkle:channel>
+      <sparkle:version>6400999</sparkle:version>
+      <sparkle:shortVersionString>0.64.0</sparkle:shortVersionString>
+      <enclosure url="https://github.com/Connor-Dodge/epic-focus-releases/releases/download/v0.64.0/Epic-Focus-Setup.exe" sparkle:edSignature="frRMNl89bUC/yeZ0TtkxrrRfOzKa0c5GlKbsm/E9F8UxFTazuO0izUTy2ma1F5dBL4Odru1hYpH3uD1mm9O9AQ==" length="14848352" type="application/octet-stream" />
+    </item>
+  </channel>
+</rss>
