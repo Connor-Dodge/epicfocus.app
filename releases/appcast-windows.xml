@@ -6,6 +6,13 @@
     <description>Epic Focus release channel</description>
     <language>en</language>
     <item>
+      <title>Epic Focus 0.65.0 (Windows)</title>
+      <sparkle:channel>release</sparkle:channel>
+      <sparkle:version>6500999</sparkle:version>
+      <sparkle:shortVersionString>0.65.0</sparkle:shortVersionString>
+      <enclosure url="https://github.com/Connor-Dodge/epic-focus-releases/releases/download/v0.65.0/Epic-Focus-Setup.exe" sparkle:edSignature="WdPUbNeBF46plrqO+KwzjWazOA/qSWcmFO0MIVnrm3F0Sz1yj6aiCTIcfPKY7LyBemU+S2SOckhEwhAhyI92BQ==" length="15205288" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Epic Focus 0.64.0 (Windows)</title>
       <sparkle:channel>release</sparkle:channel>
       <sparkle:version>6400999</sparkle:version>
