@@ -1,384 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Epic Focus — Achieve Epic Focus Without Giving Up What You Love</title>
-  <meta name="description" content="A gamified system that turns digital addicts into epicly focused individuals — without giving up the digital things they truly love.">
-  <link rel="icon" type="image/png" href="assets/icon.png">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600&display=swap');
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #0a0a0f;
-      --bg-card: #12121a;
-      --border: #1e1e2e;
-      --text: #e0e0e8;
-      --text-muted: #8888a0;
-      --accent: #7c5cfc;
-      --accent-glow: rgba(124, 92, 252, 0.3);
-      --gold: #f0c040;
-      --green: #40d080;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    /* Pixel grid background */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(124, 92, 252, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124, 92, 252, 0.03) 1px, transparent 1px);
-      background-size: 20px 20px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Header */
-    header {
-      padding: 48px 0 0;
-      text-align: center;
-    }
-
-    .logo {
-      width: 80px;
-      height: 80px;
-      image-rendering: pixelated;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      font-family: 'Silkscreen', monospace;
-      font-size: clamp(2rem, 5vw, 3rem);
-      color: white;
-      margin-bottom: 8px;
-      letter-spacing: -0.5px;
-    }
-
-    .tagline {
-      font-size: 1.125rem;
-      color: var(--text-muted);
-      max-width: 540px;
-      margin: 0 auto 48px;
-    }
-
-    /* Hero section */
-    .hero {
-      text-align: center;
-      padding: 40px 0 60px;
-    }
-
-    .hero h2 {
-      font-family: 'Silkscreen', monospace;
-      font-size: clamp(1.25rem, 3vw, 1.75rem);
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      font-size: 1.125rem;
-      color: var(--text);
-      max-width: 600px;
-      margin: 0 auto 32px;
-    }
-
-    .transformation {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      margin: 0 auto 48px;
-      max-width: 640px;
-      text-align: left;
-    }
-
-    .transformation .label {
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-    }
-
-    .transformation p {
-      font-size: 1.125rem;
-      line-height: 1.7;
-    }
-
-    .transformation strong {
-      color: white;
-    }
-
-    .transformation .obstacle {
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    /* Pillars */
-    .pillars {
-      padding: 40px 0;
-    }
-
-    .pillars h3 {
-      font-family: 'Silkscreen', monospace;
-      font-size: 1.25rem;
-      text-align: center;
-      margin-bottom: 32px;
-      color: white;
-    }
-
-    .pillar-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 48px;
-    }
-
-    .pillar {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      transition: border-color 0.2s;
-    }
-
-    .pillar:hover {
-      border-color: var(--accent);
-    }
-
-    .pillar-icon {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-      display: block;
-      font-family: 'Silkscreen', monospace;
-    }
-
-    .pillar h4 {
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.875rem;
-      color: white;
-      margin-bottom: 8px;
-    }
-
-    .pillar p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* CTA */
-    .cta-section {
-      text-align: center;
-      padding: 60px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .cta-section h3 {
-      font-family: 'Silkscreen', monospace;
-      font-size: 1.5rem;
-      color: white;
-      margin-bottom: 12px;
-    }
-
-    .cta-section p {
-      color: var(--text-muted);
-      margin-bottom: 32px;
-    }
-
-    .signup-form {
-      display: flex;
-      gap: 12px;
-      max-width: 460px;
-      margin: 0 auto;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .signup-form input[type="email"] {
-      flex: 1;
-      min-width: 240px;
-      padding: 14px 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: white;
-      font-size: 1rem;
-      font-family: 'Inter', system-ui, sans-serif;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .signup-form input[type="email"]:focus {
-      border-color: var(--accent);
-    }
-
-    .signup-form input[type="email"]::placeholder {
-      color: var(--text-muted);
-    }
-
-    .signup-form button {
-      padding: 14px 28px;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.875rem;
-      cursor: pointer;
-      transition: background 0.2s, box-shadow 0.2s;
-    }
-
-    .signup-form button:hover {
-      background: #6b4be0;
-      box-shadow: 0 0 24px var(--accent-glow);
-    }
-
-    .spots {
-      margin-top: 16px;
-      font-family: 'Silkscreen', monospace;
-      font-size: 0.75rem;
-      color: var(--gold);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 40px 0;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 480px) {
-      .pillar-grid {
-        grid-template-columns: 1fr;
-      }
-      header { padding-top: 32px; }
-      .transformation { padding: 24px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <img src="assets/icon.png" alt="Epic Focus" class="logo">
-      <h1>Epic Focus</h1>
-      <p class="tagline">A gamified system that turns digital addicts into epicly focused individuals — without giving up the digital things they truly love.</p>
-    </header>
-
-    <section class="hero">
-      <h2>The 30-Day Epic Focus Forge</h2>
-      <p>Your focus powers the growth of a pixel-art city. Block distractions, complete quests, train your mind, and build something epic — together.</p>
-
-      <div class="transformation">
-        <div class="label">The Transformation</div>
-        <p>
-          Achieve <strong>4+ hours of enjoyable deep work daily</strong> without giving up the digital things you love
-          — <span class="obstacle">even if you have zero discipline, believe you'd have to become a monk, or have tried every productivity tool and failed.</span>
-        </p>
-      </div>
-    </section>
-
-    <section class="pillars">
-      <h3>Four Pillars. One City.</h3>
-      <div class="pillar-grid">
-        <div class="pillar">
-          <span class="pillar-icon">//</span>
-          <h4>Productivity Suite</h4>
-          <p>Tasks, calendar, goals, and habits — all gamified. Your real work fuels your city's growth.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-icon">||</span>
-          <h4>App & Site Blocker</h4>
-          <p>Onlylists and blocklists that activate with your focus sessions. Block distractions, keep your tools.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-icon">{}</span>
-          <h4>Training</h4>
-          <p>Story-driven courses with dialogue, challenges, and minigames that teach you the science of focus.</p>
-        </div>
-        <div class="pillar">
-          <span class="pillar-icon"><></span>
-          <h4>Accountability</h4>
-          <p>Join a clan. Build cities together. See each other's progress. Stay accountable without the pressure.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <h3>Founding Cohort Opening Soon</h3>
-      <p>20 spots. Daily access to the founder. A system built around you.</p>
-      <form class="signup-form" id="waitlist-form">
-        <input type="email" name="email" id="waitlist-email" placeholder="your@email.com" required>
-        <button type="submit" id="waitlist-btn">Join the Waitlist</button>
-      </form>
-      <p class="spots" id="waitlist-status">20 founding spots only</p>
-      <script>
-        document.getElementById('waitlist-form').addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const email = document.getElementById('waitlist-email').value;
-          const btn = document.getElementById('waitlist-btn');
-          const status = document.getElementById('waitlist-status');
-          btn.disabled = true;
-          btn.textContent = '...';
-          try {
-            const res = await fetch('https://app.epicfocus.app/waitlist', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email: email }),
-            });
-            if (res.ok) {
-              status.textContent = "You're on the list. We'll be in touch.";
-              status.style.color = '#40d080';
-              document.getElementById('waitlist-email').value = '';
-            } else {
-              status.textContent = 'Something went wrong. Try again.';
-              status.style.color = '#f04040';
-            }
-          } catch {
-            status.textContent = 'Something went wrong. Try again.';
-            status.style.color = '#f04040';
-          }
-          btn.disabled = false;
-          btn.textContent = 'Join the Waitlist';
-        });
-      </script>
-    </section>
-
-    <footer>
-      <!-- The year is filled in at render time by the script below. The literal
-           here is the no-JS fallback, not the source of truth — keep it, an
-           empty year reads as a broken page. -->
-      <p>&copy; <span id="copyright-year">2026</span> Greatness Games LLC. Forge your focus. &middot; <a href="/privacy.html" style="color: inherit;">Privacy</a></p>
-    </footer>
-
-    <script>
-      // Uses the visitor's local clock, which is the right call for a
-      // copyright line: it is a display convention, not a legal assertion
-      // that needs a timezone-authoritative date.
-      document.getElementById('copyright-year').textContent =
-        new Date().getFullYear();
-    </script>
-  </div>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habits of Epic Focus — a 6-week focus program</title>
+<meta name="description" content="A 6-week focus program for gamer dads who want to end each day confident they gave their best at work and at home.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Pixel Operator';src:url(assets/fonts/PixelOperator.ttf);font-weight:400;font-display:swap}@font-face{font-family:'Pixel Operator';src:url(assets/fonts/PixelOperator-Bold.ttf);font-weight:700;font-display:swap}:root{--hdr-bg:#151428;--hdr-bd:#402751;--hdr-text:#C7CFCC;--hdr-link:#EBEDE9;--link:#EBEDE9;--focus:#DF84A5;--hero-bg:#F1ECE2;--hero-img:none;--hero-ink:#1E1D39;--hero-text:#402751;--card-bg:#402751;--card-bd:#7A367B;--card-sh:#0E0D1C;--card-ink:#EBEDE9;--card-text:#EBEDE9;--card-muted:#E8C170;--card-strike:#EE8A6E;--card-price:#E8C170;--pf-bd:#A23E8C;--pf-sh:#0E0D1C;--ck:#DF84A5;--cta-bg:#75A743;--cta-ink:#090A14;--cta-bd:#A8CA58;--cta-lip:#25562E;--cta-hbg:#A8CA58;--cta-hink:#090A14;--story-bg:#241527;--story-bd:#411D31;--story-text:#EBEDE9;--story-by:#DF84A5;--story-pfbd:#DF84A5;--story-pfsh:#0E0D1C;--how-bg:#F1ECE2;--how-ink:#1E1D39;--step-bg:#1E1D39;--step-bd:#7A367B;--step-sh:#0E0D1C;--step-ink:#EBEDE9;--step-text:#C7CFCC;--step-muted:#DF84A5;--badge-bg:#402751;--badge-bd:#7A367B;--badge-label:#EBEDE9;--badge-num:#E8C170;--fit-bg:#FAF7F1;--fit-ink:#1E1D39;--fit-text:#402751;--hair:#C65197;--close-bg:#402751;--close-bd:#7A367B;--close-ink:#EBEDE9;--close-text:#EBEDE9;--close-strike:#EE8A6E;--close-price:#E8C170;--ftr-bg:#151428;--ftr-bd:#402751;--ftr-text:#C7CFCC;--ftr-link:#EBEDE9;--ftr-tag:#DF84A5;--s1-ck:#DF84A5;--s1-bd:#7A367B;--s1-sh:#0E0D1C;--s1-bg:#402751;--s1-num:#E8C170;--s2-ck:#DF84A5;--s2-bd:#7A367B;--s2-sh:#0E0D1C;--s2-bg:#402751;--s2-num:#E8C170;--s3-ck:#DF84A5;--s3-bd:#7A367B;--s3-sh:#0E0D1C;--s3-bg:#402751;--s3-num:#E8C170}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fit-bg);color:var(--fit-text);font-family:'Pixel Operator','Silkscreen',monospace;font-size:20px;line-height:1.5}
+a{color:var(--link)}a:hover{opacity:.8}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hdr{background:var(--hdr-bg);border-bottom:2px solid var(--hdr-bd)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.hdr img{display:block;width:48px;height:48px}
+.hdr p{color:var(--hdr-text)}
+.hdr a{color:var(--hdr-link)}
+.hero{background-color:var(--hero-bg);background-image:var(--hero-img);background-size:32px 32px;padding:72px 24px 48px;text-align:center}
+.hero h1{font-size:48px;line-height:1.1;font-weight:700;text-wrap:balance;max-width:820px;margin:0 auto 24px;color:var(--hero-ink)}
+.hero p{font-size:28px;line-height:1.35;text-wrap:balance;max-width:680px;margin:0 auto;color:var(--hero-text)}
+.offer{background-color:var(--hero-bg);background-image:var(--hero-img);background-size:32px 32px;padding:0 24px 72px}
+.card{max-width:960px;margin:0 auto;background:var(--card-bg);border:2px solid var(--card-bd);box-shadow:4px 4px 0 var(--card-sh);padding:32px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
+.pf{margin:0}
+.pf img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--pf-bd);box-shadow:4px 4px 0 var(--pf-sh);image-rendering:pixelated}
+.pf figcaption{margin-top:16px;text-align:center;font-family:'Silkscreen','Pixel Operator',monospace;font-size:12px;color:var(--card-muted)}
+.card h2{font-size:32px;line-height:1.15;font-weight:700;margin-bottom:12px;color:var(--card-ink)}
+.card .lede{color:var(--card-text);margin-bottom:16px}
+.card .checks li{color:var(--card-text)}
+.checks li{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.ck{flex:none;color:var(--ck);margin-top:0}
+.cs{flex:none}
+.card .when{font-weight:700;margin:16px 0 12px;color:var(--card-ink)}
+.strike{color:var(--card-strike);text-decoration:line-through;margin-bottom:12px}
+.card .price{margin-bottom:20px;color:var(--card-text)}
+.card .price b{color:var(--card-price);font-size:32px}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;padding:12px 24px;background:var(--cta-bg);color:var(--cta-ink);border:2px solid var(--cta-bd);box-shadow:0 4px 0 var(--cta-lip);font-family:'Pixel Operator',monospace;font-weight:700;font-size:24px;line-height:1.2;text-decoration:none;text-align:center}
+.btn:hover{background:var(--cta-hbg);color:var(--cta-hink);opacity:1}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cta-lip)}
+.story{background:var(--story-bg);border-top:2px solid var(--story-bd);border-bottom:2px solid var(--story-bd);padding:64px 24px}
+.story .in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}
+.story .pf img{aspect-ratio:1/1;border-color:var(--story-pfbd);box-shadow:4px 4px 0 var(--story-pfsh)}
+.story p{margin-bottom:20px;font-size:24px;line-height:1.5;color:var(--story-text);max-width:680px}
+.story .by{font-weight:700;font-size:20px;color:var(--story-by);margin:24px 0 0}
+.how{background:var(--how-bg);padding:72px 24px}
+.how h2{color:var(--how-ink)}
+.fit h2{color:var(--fit-ink)}
+.how h2,.fit h2{font-size:32px;line-height:1.15;font-weight:700;text-align:center;margin-bottom:40px;text-wrap:balance}
+.steps{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.step{background:var(--step-bg);border:2px solid var(--step-bd);box-shadow:4px 4px 0 var(--step-sh);padding:24px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:start}
+.badge{border:2px solid;text-align:center;padding:12px 4px}
+.badge span{display:block;font-family:'Silkscreen','Pixel Operator',monospace;font-size:12px;color:var(--badge-label);line-height:1.2}
+.badge b{display:block;font-size:32px;line-height:1.2}
+.step:nth-child(1){border-color:var(--s1-bd);box-shadow:4px 4px 0 var(--s1-sh)}
+.step:nth-child(2){border-color:var(--s2-bd);box-shadow:4px 4px 0 var(--s2-sh)}
+.step:nth-child(3){border-color:var(--s3-bd);box-shadow:4px 4px 0 var(--s3-sh)}
+.step:nth-child(1) .badge{background:var(--s1-bg);border-color:var(--s1-bd)}
+.step:nth-child(2) .badge{background:var(--s2-bg);border-color:var(--s2-bd)}
+.step:nth-child(3) .badge{background:var(--s3-bg);border-color:var(--s3-bd)}
+.step:nth-child(1) .badge b{color:var(--s1-num)}
+.step:nth-child(2) .badge b{color:var(--s2-num)}
+.step:nth-child(3) .badge b{color:var(--s3-num)}
+.step:nth-child(1) .ck{color:var(--s1-ck,var(--s1-bd))}
+.step:nth-child(2) .ck{color:var(--s2-ck,var(--s2-bd))}
+.step:nth-child(3) .ck{color:var(--s3-ck,var(--s3-bd))}
+.step h3{font-size:28px;line-height:1.2;font-weight:700;margin-bottom:8px;color:var(--step-ink)}
+.step .promise{color:var(--step-muted);margin-bottom:16px}
+.step .checks li{color:var(--step-text)}
+.fit{background:var(--fit-bg);padding:72px 24px}
+.qa{max-width:960px;margin:0 auto}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;padding:24px 0;border-top:2px solid var(--hair)}
+.row:last-child{border-bottom:2px solid var(--hair)}
+.row b{font-size:20px;color:var(--fit-ink)}
+.row p{color:var(--fit-text)}
+.close{background:var(--close-bg);border-top:2px solid var(--close-bd);padding:72px 24px;text-align:center}
+.close h2{font-size:32px;line-height:1.2;font-weight:700;text-wrap:balance;max-width:720px;margin:0 auto 24px;color:var(--close-ink)}
+.close .pl{margin-bottom:24px;color:var(--close-ink);display:flex;gap:16px;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.close .pl s{color:var(--close-strike);font-size:20px}
+.close .pl b{font-size:48px;line-height:1;color:var(--close-price)}
+.close .btn{width:auto;max-width:420px;margin:0 auto}
+.close .note{margin-top:20px;color:var(--close-text)}
+.ftr{background:var(--ftr-bg);border-top:2px solid var(--ftr-bd);padding:32px 24px;text-align:center}
+.ftr p{color:var(--ftr-text)}
+.ftr a{color:var(--ftr-link)}
+.ftr .tag{margin-top:8px;font-family:'Silkscreen','Pixel Operator',monospace;font-size:12px;color:var(--ftr-tag)}
+@media (max-width:720px){
+.hero{padding:48px 20px 32px}
+.hero h1{font-size:32px}
+.hero p{font-size:20px}
+.offer{padding:0 16px 48px}
+.card{grid-template-columns:1fr;gap:24px;padding:20px}
+.pf{max-width:240px;margin:0 auto}
+.card h2,.how h2,.fit h2,.close h2{font-size:32px}
+.story{padding:48px 20px}
+.story .in{grid-template-columns:1fr;gap:24px}
+.story .pf{max-width:160px}
+.story p{font-size:20px}
+.how,.fit,.close{padding:48px 20px}
+.step{grid-template-columns:1fr;gap:16px;padding:20px}
+.badge{display:flex;gap:12px;justify-content:center;align-items:baseline;padding:8px 12px;justify-self:start}
+.badge b{font-size:24px}
+.row{grid-template-columns:1fr;gap:8px}
+.btn{font-size:20px}
+body{font-size:18px}
+.step h3{font-size:24px}
+.close .btn{width:100%}
+.close .pl b{font-size:32px}
+}
+</style></head><body>
+<header class="hdr"><div class="wrap"><img src="assets/icon.png" alt="Greatness Games" width="48" height="48"><p>Questions? Email me at <a href="mailto:support@greatness.games"><b>support@greatness.games</b></a></p></div></header>
+<main>
+<section class="hero"><h1>Go to bed proud of how you used your time</h1><p>A 6-week focus program for gamer dads who want to end each day confident they gave their best at work and at home.</p></section>
+<section class="offer" id="reserve"><div class="card">
+<figure class="pf"><img data-slot="portrait" src="assets/portrait-placeholder-pw.svg" alt="Portrait of Connor (placeholder)" width="160" height="200"><figcaption>Limited spaces available</figcaption></figure>
+<div><h2>6 weeks to build Epic Focus</h2>
+<p class="lede">1 year of the Epic Focus app and the Epic Focus community, + lifetime access to the Habits of Epic Focus 6 week program.</p>
+<ul class="checks"><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>Stop doom scrolling</span></li><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>Get more done at work</span></li><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>Spend more screen-free time connecting with your family</span></li></ul>
+<p class="when">First cohort starts Monday, Feb 1. Enrolment closes Sunday, Jan 31.</p>
+<p class="strike">$1,000 value in year one</p>
+<p class="price">Only <b>$247</b> for year one, then $247 a year to renew the app and community</p>
+<a class="btn" href="#reserve-link-tbd"><svg class="cs" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20 22H4v-2h16v2ZM4 20H2V4h2v16Zm18 0h-2V4h2v16Zm-11-4H9v-2h2v2Zm-2-2H7v-2h2v2Zm4 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm3-6H4V2h16v2Z"/></svg><span>Yes, reserve my spot</span></a></div></div></section>
+<section class="story"><div class="in"><figure class="pf"><img data-slot="portrait" src="assets/portrait-placeholder-pw.svg" alt="Portrait of Connor (placeholder)" width="160" height="200"></figure><div>
+<p>I used to spend hours scrolling and playing video games every day. I thought I just needed more willpower, but I never seemed to have enough, and I spent years hating myself for it.</p>
+<p>Things started to change when I had my first child. I decided to lose weight (100 lb) so I could be healthy enough to raise her. I started learning about habit change as I worked on my diet and exercise habits, and realized I could apply that to my scrolling and video games habits. For the first time in years, I felt proud of how I was using my time.</p>
+<p>These are the tools I wish I had when I started. They will help you reconstruct your life and environment to make focus a habit, not a battle.</p>
+<p class="by">Connor Dodge, founder of Epic Focus</p></div></div></section>
+<section class="how"><h2>How it works</h2><div class="steps"><article class="step"><div class="badge"><span>Step 1</span><b>01</b></div><div><h3>Step 1: Identify Your Keystone Habit</h3><p class="promise">One key habit will be the base that you build your new habits off of</p><ul class="checks"><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>Learn the habits of focus, and pick one to focus on building first</span></li><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>Craft your habit change plan to build the new habit and break your old competing habits</span></li></ul></div></article><article class="step"><div class="badge"><span>Step 2</span><b>02</b></div><div><h3>Step 2: Set up the defenses</h3><p class="promise">Create your defense system - protecting from both distractions and your destructive habits</p><ul class="checks"><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>Set up digital defense in the epic focus app</span></li><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>Get rid of the things around you that distract and derail you</span></li></ul></div></article><article class="step"><div class="badge"><span>Step 3</span><b>03</b></div><div><h3>Step 3: Craft Your Focus Routine</h3><p class="promise">Build and install a small routine that will kick your brain into focus mode.</p><ul class="checks"><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>A small, repeatable routine that you can deploy to get into the zone anywhere</span></li><li><svg class="ck" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10 18H8v-2h2v2Zm-2-2H6v-2h2v2Zm4-2v2h-2v-2h2Zm-6 0H4v-2h2v2Zm8 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm2-2h-2V6h2v2Z"/></svg><span>This routine will last you the rest of your life. I use mine multiple times a day to get focused.</span></li></ul></div></article></div></section>
+<section class="fit"><h2>Is this for you?</h2><div class="qa"><div class="row"><b>I'm already stretched thin. Where do I find the time?</b><p>The course and homework take about 1 hour a week. Most of that time comes from the scrolling and gaming hours you already lose each day, so the habits give time back.</p></div><div class="row"><b>I've tried apps and willpower before. Why would this stick?</b><p>Willpower runs out, and I know because I ran out of it for years. The 7 habits change your environment so focus stops being a daily fight, and the community keeps you going when motivation dips.</p></div><div class="row"><b>I'm worried about my job. Will this protect it?</b><p>No one can promise that, and I won't. You can control how you use your time, and ending each day knowing you did your best is a calmer place to face a shaky job market.</p></div><div class="row"><b>I love video games. Do I have to quit?</b><p>No. The goal is to choose when you play, so games stop eating the evenings you want with your family.</p></div><div class="row"><b>What results can I realistically expect?</b><p>You get the systems, the tools and the education to build these habits. The results still depend on you doing the work each week, and the community is there to help you through it.</p></div></div></section>
+<section class="close"><h2>Ready to move forward and build the Habits of Epic Focus?</h2>
+<p class="pl"><s>$1,000 value in year one</s> <b>$247</b></p>
+<a class="btn" href="#reserve-link-tbd"><svg class="cs" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20 22H4v-2h16v2ZM4 20H2V4h2v16Zm18 0h-2V4h2v16Zm-11-4H9v-2h2v2Zm-2-2H7v-2h2v2Zm4 0h-2v-2h2v2Zm2-2h-2v-2h2v2Zm2-2h-2V8h2v2Zm3-6H4V2h16v2Z"/></svg><span>Yes, reserve my spot</span></a>
+<p class="note">The first cohort starts February 1st, 2027. Doors close Jan 31st.</p></section>
+</main>
+<footer class="ftr"><p><a href="mailto:support@greatness.games">Greatness Games · support@greatness.games</a></p><p class="tag">Goals, Greatness, Gamified.</p></footer>
+<script>
+// One place to change the reserve link (checkout URL pending).
+var RESERVE_URL = '#reserve-link-tbd';
+document.querySelectorAll('a.btn').forEach(function(a){a.href = RESERVE_URL;});
+</script>
+</body></html>
