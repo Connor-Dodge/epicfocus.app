@@ -209,7 +209,7 @@
       <img src="assets/icon.png" alt="Epic Focus" class="logo">
       <a href="/" class="home-link">&larr; Epic Focus</a>
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: August 22, 2026</p>
+      <p class="meta">Last updated: December 24, 2026</p>
     </header>
 
     <main>
@@ -247,9 +247,35 @@
       <h3>Calendar data</h3>
       <p>If you grant calendar access, Epic Focus reads your calendar events so it can display them alongside your tasks and focus sessions, and — at your direction — <strong>creates, edits, moves, and deletes events</strong> in the calendars you have chosen. Scheduling a task, dragging an event to a new time, editing its details, changing a repeating series, or replying to an invitation all write back to the underlying calendar. Epic Focus never changes your calendar on its own: every write follows an action you took in the app.</p>
 
-      <p><strong>The contents of your calendar events are never sent to our servers.</strong> Apple events are read and written on your device through the system calendar. Google events are exchanged directly between your device and Google, using credentials stored on your device — they do not pass through us.</p>
+      <p><strong>The contents of your calendar events are not sent to our servers, with one exception:</strong> if you turn on Sync browsing history (off by default, see Browsing Review below), the titles, start and end of events that overlapped your browsing are sent. Apple events are read and written on your device through the system calendar. Google events are exchanged directly between your device and Google, using credentials stored on your device — they do not pass through us.</p>
 
       <p>What we do store are calendar <em>identifiers</em>, so that your <strong>calendar sets</strong> — the saved groupings of calendars you switch between — work the same on every device you sign in to. That means the IDs of the calendars you have added to a set, and the IDs of individual events you have chosen to hide from view. These are opaque identifiers (for a repeating Apple event, an ID plus that occurrence's start time). They carry no titles, descriptions, locations, or attendees, and we cannot reconstruct the contents of an event from them.</p>
+
+      <h3>Browsing Review</h3>
+      <p>Browsing Review is off by default, and while it is off nothing is recorded. You turn it on in the Epic Focus desktop app, under Settings › Focus, and confirm it there. The phone and iPad apps have the same switch. It is one setting for your whole account.</p>
+      <p>After that, each browser asks you once, on a page of the extension, before it records. Nothing is recorded in that browser until you press I AGREE there. NOT NOW, or closing the page, records nothing. The extension stores your answer with your account key and the version of the text you saw. An I AGREE stays after Browsing Review is turned off, so turning it back on records again without asking. A NOT NOW or a closed page is forgotten then, and you are asked again. Another account, or a new version of the text, is asked again too.</p>
+      <p><strong>What is recorded.</strong> While it is on, and you have agreed in that browser, the Epic Focus browser extension on your computer records the pages you look at: the site, the path, the search text in the page's address, the page title, when the visit started, and its active time. It does not read the contents of pages. Private windows are recorded only if you allowed the extension in them. The extension hands the visits to the Epic Focus desktop app on the same computer. The app adds what you had planned at that moment, including the titles of your tasks, habits and calendar events, and keeps the visits on that computer for 30 days. Phones and iPads record nothing. The extension's own policy, at epicfocus.app/extension-privacy.html, lists what the extension keeps and which parts of an address it drops.</p>
+      <p><strong>What is sent only if you turn on sync.</strong> Sync browsing history is a separate setting, off by default. If you turn it on, the desktop app sends these to Epic Focus servers, including for the days it already keeps:</p>
+      <ul>
+        <li>the active time per day on each site and subdomain</li>
+        <li>the active time under each Path Rule (a label you set on part of a site)</li>
+        <li>the number of searches</li>
+        <li>what was planned at the time: the kind of item, its id, its start and end, and a calendar event's title. Quest, task and habit titles are not sent with your history</li>
+        <li>a random id for the computer that recorded it</li>
+        <li>your Site Labels: the site, subdomain or Path Rule, its name, Distraction search terms, and the quests or list each label belongs to</li>
+        <li>the sites you skipped, and on which day.</li>
+      </ul>
+      <p>Full paths, search text and page titles stay on the computer that recorded them, with two exceptions. A Path Rule you create is sent with its path and its name, and the name starts as the page's title unless you change it. Distraction search terms you create are sent too.</p>
+      <p>If sync is already on when you turn on Browsing Review, your history is sent to Epic Focus servers from the start, private windows included. Your phone and iPad show the synced history. A computer shows only its own history, and takes only labels and skipped sites from our servers.</p>
+      <p><strong>What reaches your account even with sync off.</strong> A site, Path Rule or search term you label a Distraction is added to a Defenses list. A Quest site or Neutral label on a subdomain or Path Rule can add an exception to one. Defenses lists always sync to your Epic Focus account. So do the Browsing Review settings themselves, such as whether it is on.</p>
+      <p><strong>How to delete it.</strong> The app deletes visits from your computer once they are more than 30 days old: when it starts, and once a day while it runs. That includes the history of accounts that are signed out on that computer. Nothing is deleted while the app is closed. Synced history is deleted from our servers after 30 days.</p>
+      <p>Site Labels do not expire. When you remove one, it stops applying, but a record of it stays on your computer and does not expire: its site, path or search term, and its name. With sync on, our servers keep that record too, so that the removal reaches your other devices. Turning Sync browsing history off deletes it from our servers.</p>
+      <ul>
+        <li>CLEAR HISTORY in Settings › Focus deletes the history and keeps your labels. With sync on, it covers the device you are on, our servers, and your other computers the next time they sync. With sync off, it covers only the computer you are on. The app also drops visits from before the clear that the extension hands over later. Either way, the extension keeps its time totals for today and yesterday.</li>
+        <li>Turning Sync browsing history off deletes the synced history, labels and skipped sites from our servers. Each computer keeps its own copy of the history until it expires, and keeps its labels. A label that hasn't reached a computer yet is lost.</li>
+        <li>Turning Browsing Review off stops the recording as soon as the desktop app on that computer tells the extension. History already in the app stays until it expires, unless you clear it.</li>
+      </ul>
+      <p>We do not sell this data, use it for advertising, or share it with third parties.</p>
 
       <h3>Device permissions we may request</h3>
       <ul>
@@ -272,7 +298,7 @@
         <li><strong>No analytics or behavioural tracking.</strong> No PostHog, Mixpanel, Firebase Analytics, Amplitude, or anything similar. We don't track which buttons you press.</li>
         <li><strong>No advertising or ad networks.</strong> Epic Focus does not show ads and does not embed advertising SDKs.</li>
         <li><strong>No third-party crash reporting.</strong> We do not currently send crash reports to Sentry, Crashlytics, or similar services.</li>
-        <li><strong>No URL or browsing-history collection.</strong> The optional browser extension that powers site blocking enforces rules locally in your browser. The URLs you visit are never sent to our servers.</li>
+        <li><strong>No browsing history unless you turn it on.</strong> For blocking, the optional browser extension enforces rules locally in your browser. It records the pages you visit only if you turn on Browsing Review and agree in that browser, and a summary reaches our servers only if you also turn on Sync browsing history. Both are off by default; see Browsing Review above.</li>
         <li><strong>No selling your data.</strong> Ever.</li>
       </ul>
 
