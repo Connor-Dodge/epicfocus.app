@@ -6,6 +6,13 @@
     <description>Epic Focus release channel</description>
     <language>en</language>
     <item>
+      <title>Epic Focus 0.69.1 (macOS)</title>
+      <sparkle:channel>release</sparkle:channel>
+      <sparkle:version>6901999</sparkle:version>
+      <sparkle:shortVersionString>0.69.1</sparkle:shortVersionString>
+      <enclosure url="https://github.com/Connor-Dodge/epic-focus-releases/releases/download/v0.69.1/Epic-Focus.dmg" sparkle:edSignature="sl1YrN6uZYUYRb9Q6rIWrjglfuMPR96LbxE9fZoWgZDxkMhC9saWaPlsWaQBAblTJONzh0aS5XrJ2VGN/wrCBQ==" length="44649088" type="application/octet-stream" />
+    </item>
+    <item>
       <title>Epic Focus 0.68.0 (macOS)</title>
       <sparkle:channel>release</sparkle:channel>
       <sparkle:version>6800999</sparkle:version>
